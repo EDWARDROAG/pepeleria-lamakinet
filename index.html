@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papelería Lamakinet | Escolar, oficina y creatividad</title>
+  <meta name="description" content="Papelería Lamakinet: productos escolares, oficina y arte con asesoría por chat y WhatsApp.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/casetodo-assistant-yaruba-panel.css">
+  <script src="config.js"></script>
+  <script src="n8n-webhook.config.js"></script>
+  <script src="site-check.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="logos/logo.png" alt="Papelería Lamakinet">
+      <div class="logo-text">
+        <strong>Papelería Lamakinet</strong>
+        <span>Escolar, oficina y creatividad</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="productos.html">Productos</a>
+      <a href="#mayoristas">Mayoristas</a>
+      <a href="bonos.html">Promos</a>
+      <button type="button" class="nav-assistant" id="open-n8n-modal">Chat Lamakinet</button>
+      <button type="button" class="btn-login" id="btn-login">Iniciar sesión</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-bg-layer is-active"></div>
+      <div class="hero-bg-layer"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-badge">Entregas rápidas y catálogo actualizado</p>
+        <h1>Todo para clases, oficina y manualidades en un solo lugar</h1>
+        <p>Inspirado en las mejores prácticas de HAGA, Office Depot y Lumen: categorías claras, promociones visibles y atención inmediata.</p>
+        <div class="hero-cta">
+          <a href="productos.html" class="btn-primary">Ver productos</a>
+          <button type="button" class="btn-secondary" id="open-n8n-modal-hero">Hablar con el chatbot</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section categorias-destacadas">
+      <div class="section-heading"><h2>Categorías <span>destacadas</span></h2></div>
+      <div class="cards-grid">
+        <article class="product-card"><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=80" alt=""><div class="product-content"><h3>Regreso a clases</h3><p>Kits escolares listos por grado y presupuesto.</p><a href="productos.html?categoria=papeleria-basica" class="btn-secondary">Explorar</a></div></article>
+        <article class="product-card"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80" alt=""><div class="product-content"><h3>Oficina productiva</h3><p>Papeles, organización y suministros corporativos.</p><a href="productos.html?categoria=tecnologia" class="btn-secondary">Explorar</a></div></article>
+        <article class="product-card"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80" alt=""><div class="product-content"><h3>Arte y creatividad</h3><p>Material para dibujo, lettering y manualidades.</p><a href="productos.html?categoria=arte" class="btn-secondary">Explorar</a></div></article>
+      </div>
+    </section>
+
+    <section id="mayoristas" class="section stats">
+      <div class="section-heading"><h2>Soluciones <span>mayoristas</span></h2></div>
+      <div class="stats-grid">
+        <article class="stat-card"><h3 class="stat-counter" data-target="24" data-suffix="h">24h</h3><p>Cotización para empresas e instituciones</p></article>
+        <article class="stat-card"><h3 class="stat-counter" data-target="3000" data-suffix="+">3000+</h3><p>Referencias disponibles en catálogo</p></article>
+        <article class="stat-card"><h3 class="stat-counter" data-target="15" data-suffix="+">15+</h3><p>Años atendiendo clientes en Colombia</p></article>
+      </div>
+    </section>
+
+    <section class="section productos-destacados">
+      <div class="section-heading"><h2>Productos <span>destacados</span></h2></div>
+      <div class="productos-grid"></div>
+      <div class="ver-mas"><a href="productos.html" class="btn-ver-mas">Ver todo el catálogo</a></div>
+    </section>
+
+    <section class="section bonos-destacados">
+      <div class="section-heading"><h2>Promociones <span>de temporada</span></h2></div>
+      <div class="bonos-grid" id="bonos-destacados"></div>
+      <div class="ver-mas"><a href="bonos.html" class="btn-ver-mas">Ver promociones activas</a></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="footer-container">
+      <div class="footer-column"><h3>Papelería Lamakinet</h3><p>Atención a estudiantes, empresas, docentes y creativos con servicio ágil y acompañamiento por chat.</p></div>
+      <div class="footer-column"><h3>Contacto</h3><ul class="contact-list"><li>📞 573001234567</li><li>✉️ contacto@papelerialamakinet.com</li><li>📍 Bogotá, Colombia</li></ul></div>
+      <div class="footer-column"><h3>Menú</h3><ul class="footer-menu"><li><a href="#inicio">Inicio</a></li><li><a href="productos.html">Productos</a></li><li><a href="bonos.html">Promos</a></li></ul></div>
+    </div>
+  </footer>
+
+  <div id="login-modal" class="login-modal" aria-hidden="true">
+    <div class="login-modal__backdrop" data-login-close="1"></div>
+    <div class="login-modal__panel" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <h3 id="login-title">Ingresar a Papelería Lamakinet</h3>
+      <form id="login-form">
+        <label>Correo <input type="email" required placeholder="correo@empresa.com"></label>
+        <label>Contraseña <input type="password" required placeholder="********"></label>
+        <button type="submit" class="btn-primary">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="n8n-lead-modal" class="casetodo-chat-widget" aria-live="polite" aria-hidden="true">
+    <button type="button" class="casetodo-chat-widget__veil" data-n8n-close="1" tabindex="-1" aria-label="Cerrar asistente" hidden></button>
+    <div class="casetodo-chat-panel" id="casetodo-chat-panel" role="dialog" aria-modal="true" aria-labelledby="n8n-modal-title">
+      <header class="casetodo-chat-panel__head"><strong id="n8n-modal-title">Asistente Lamakinet</strong><button type="button" class="casetodo-chat-panel__close" id="close-n8n-modal" aria-label="Cerrar">×</button></header>
+      <p class="casetodo-chat-panel__subtitle">Resuelve compras, cotizaciones y disponibilidad.</p>
+      <p id="n8n-modal-status" class="casetodo-chat-panel__status" role="status" aria-live="polite"></p>
+      <form id="n8n-lead-form" class="casetodo-chat-form" novalidate>
+        <div id="n8n-chat-layout" class="n8n-chat-layout">
+          <div id="n8n-chat-messages" class="casetodo-chat-scroll n8n-chat__thread"></div>
+          <div class="n8n-chat__composer">
+            <div class="n8n-chat__composer-wa">
+              <div class="n8n-chat__composer-field"><textarea id="n8n-chat-input" rows="1" aria-label="Tu mensaje"></textarea></div>
+              <div class="n8n-chat__composer-trailing">
+                <button type="button" class="casetodo-chat-send-wa n8n-chat__send-btn" id="n8n-chat-send" aria-label="Enviar">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <button type="button" class="casetodo-chat-launcher" id="casetodo-chat-launcher" aria-label="Abrir asistente" aria-expanded="false" aria-controls="casetodo-chat-panel">💬</button>
+  </div>
+
+  <a href="https://wa.me/573001234567" class="whatsapp-float" target="_blank" rel="noopener"><img src="logos/whatsapp.png" alt="WhatsApp"><span class="whatsapp-tooltip">Escríbenos por WhatsApp</span></a>
+  <script src="js/main.js"></script>
+  <script src="js/catalog.runtime.js" defer></script>
+</body>
+</html>

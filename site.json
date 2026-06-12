@@ -1,0 +1,16 @@
+{
+  "slug": "papeleria-lamakinet",
+  "name": "Papeleria Lamakinet",
+  "whatsapp": "3115610825",
+  "email": "papelerialamakinet@gmail.com",
+  "address": null,
+  "schedule": null,
+  "slogan": null,
+  "description": "empresa dedicada a la venta de productos misceláneos",
+  "vertical": "RETAIL_GENERAL",
+  "vertical_nombre": "Tienda General",
+  "plantilla": "base-papeleria",
+  "createdAt": "2026-03-31T19:47:29.236Z",
+  "updatedAt": "2026-03-31T19:47:29.236Z",
+  "version": "1.0"
+}

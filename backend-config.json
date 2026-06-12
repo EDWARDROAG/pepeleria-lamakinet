@@ -1,0 +1,60 @@
+{
+  "slug": "papeleria-lamakinet",
+  "vertical": "RETAIL_GENERAL",
+  "nombre": "Papeleria Lamakinet",
+  "fecha_creacion": "2026-03-31T19:47:29.234Z",
+  "plan_actual": "FREE",
+  "modulos_activos": [
+    "PRODUCTOS",
+    "BONOS"
+  ],
+  "planes_disponibles": {
+    "BASIC": {
+      "precio": null,
+      "modulos": [
+        "PRODUCTOS",
+        "BONOS",
+        "VENTAS",
+        "INVENTARIO_BASICO"
+      ]
+    },
+    "PREMIUM": {
+      "precio": null,
+      "modulos": [
+        "PRODUCTOS",
+        "BONOS",
+        "VENTAS",
+        "INVENTARIO_ADVANCED",
+        "REPORTES",
+        "MULTI_USUARIO"
+      ]
+    },
+    "ENTERPRISE": {
+      "precio": null,
+      "modulos": [
+        "PRODUCTOS",
+        "BONOS",
+        "VENTAS",
+        "INVENTARIO_ADVANCED",
+        "REPORTES",
+        "MULTI_USUARIO",
+        "API_DEDICADA"
+      ]
+    }
+  },
+  "datos_negocio": {
+    "categorias": "papeleria"
+  },
+  "api_config": {
+    "has_api_key": false,
+    "webhooks": [],
+    "custom_domain": null
+  },
+  "historial_planes": [
+    {
+      "plan": "FREE",
+      "fecha_activacion": "2026-03-31T19:47:29.234Z",
+      "motivo": "Alta inicial"
+    }
+  ]
+}

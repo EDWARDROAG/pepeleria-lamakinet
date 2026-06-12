@@ -1,0 +1,742 @@
+# CONTEXTO: Leer CABECERA_ESPECIFICACION.md (en raiz del proyecto) - formato y convenciones para formato de cabeceras y convenciones.
+
+
+================================================================================
+ARCHIVO: backend-config.json
+HASH: c0329e97a4c340b28b502e85277b42fc
+================================================================================
+
+{
+  "slug": "papeleria-lamakinet",
+  "vertical": "RETAIL_GENERAL",
+  "nombre": "Papeleria Lamakinet",
+  "fecha_creacion": "2026-03-31T19:47:29.234Z",
+  "plan_actual": "FREE",
+  "modulos_activos": [
+    "PRODUCTOS",
+    "BONOS"
+  ],
+  "planes_disponibles": {
+    "BASIC": {
+      "precio": null,
+      "modulos": [
+        "PRODUCTOS",
+        "BONOS",
+        "VENTAS",
+        "INVENTARIO_BASICO"
+      ]
+    },
+    "PREMIUM": {
+      "precio": null,
+      "modulos": [
+        "PRODUCTOS",
+        "BONOS",
+        "VENTAS",
+        "INVENTARIO_ADVANCED",
+        "REPORTES",
+        "MULTI_USUARIO"
+      ]
+    },
+    "ENTERPRISE": {
+      "precio": null,
+      "modulos": [
+        "PRODUCTOS",
+        "BONOS",
+        "VENTAS",
+        "INVENTARIO_ADVANCED",
+        "REPORTES",
+        "MULTI_USUARIO",
+        "API_DEDICADA"
+      ]
+    }
+  },
+  "datos_negocio": {
+    "categorias": "papeleria"
+  },
+  "api_config": {
+    "has_api_key": false,
+    "webhooks": [],
+    "custom_domain": null
+  },
+  "historial_planes": [
+    {
+      "plan": "FREE",
+      "fecha_activacion": "2026-03-31T19:47:29.234Z",
+      "motivo": "Alta inicial"
+    }
+  ]
+}
+================================================================================
+ARCHIVO: config.js
+HASH: c37761fe4b5053411e408470105cef5e
+================================================================================
+
+/**
+ * ============================================================================
+ * ARCHIVO: config.js
+ * RUTA:    frontend/templates/base-papeleria/config.js
+ * VERSIÓN: 2.1.0
+ * ============================================================================
+ * 
+ * PROPÓSITO:
+ *   Archivo de configuración central para la plantilla de papelería.
+ *   Todos los datos personalizables del sitio se definen aquí.
+ * 
+ * ARQUITECTURA:
+ *   Capa: frontend
+ *   Rol:  configuración
+ * 
+ * DEPENDENCIAS:
+ *   - Ninguna (objeto global window.CONFIG)
+ * 
+ * EXPORTA:
+ *   - window.CONFIG → objeto global con toda la configuración
+ *   - module.exports → para uso en Node.js (scripts)
+ * 
+ * ============================================================================
+ * RESPONSABILIDADES:
+ *   ✔ Definir datos de la empresa (nombre, contacto, redes)
+ *   ✔ Configurar colores y apariencia visual
+ *   ✔ Definir categorías de productos
+ *   ✔ Configurar endpoints de API
+ *   ✔ Establecer textos y mensajes predeterminados
+ *   
+ *   ✖ No contiene lógica de negocio
+ *   ✖ No realiza peticiones HTTP
+ *   ✖ No modifica el DOM
+ * 
+ * ============================================================================
+ * CAMBIOS:
+ *   [2026-03-04] v2.1.0 - Sistema: Actualizado para plantilla de papelería
+ *   [2026-03-04] v2.0.0 - Sistema: Versión inicial
+ * ============================================================================
+ */
+
+// ======================================================
+// 🛡️ VALIDACIÓN DE CONFIGURACIÓN
+// ======================================================
+function validarConfig(config) {
+  const required = ['empresa.nombre', 'empresa.whatsapp', 'colores.primary'];
+  const missing = [];
+  
+  required.forEach(path => {
+    const parts = path.split('.');
+    let value = config;
+    for (const part of parts) {
+      value = value?.[part];
+      if (!value) break;
+    }
+    if (!value) missing.push(path);
+  });
+  
+  if (missing.length > 0) {
+    console.warn('⚠️ [config] Faltan campos requeridos:', missing.join(', '));
+  }
+  
+  return missing.length === 0;
+}
+
+// ======================================================
+// 🚀 CONFIGURACIÓN PRINCIPAL
+// ======================================================
+window.CONFIG = {
+  // ======================================================
+  // 🌐 BACKEND INDEPENDIENTE (asociado)
+  // ------------------------------------------------------
+  // Desarrollo: API en 127.0.0.1:3158 (npm run dev en backend).
+  // Producción: asigna aquí la URL pública de tu API, p. ej. https://api.tutienda.com
+  // ======================================================
+  independentSite: true,
+  associateSlug: 'papeleria-lamakinet',
+  apiBaseUrl: (function () {
+    if (typeof window === 'undefined') return ''
+    var h = window.location.hostname
+    if (h === 'localhost' || h === '127.0.0.1') return 'http://127.0.0.1:3158'
+    return ''
+  })(),
+
+  // ======================================================
+  // 🏢 DATOS DE LA EMPRESA
+  // ======================================================
+  empresa: {
+    nombre: "Papelería y Regalos La Esquina",
+    
+    get slug() {
+      return this.nombre
+        .toLowerCase()
+        .replace(/[^ws]/gi, '')
+        .replace(/s+/g, '-');
+    },
+    
+    slogan: "Todo lo que necesitas para crear y regalar",
+    
+    descripcion: "Somos tu mejor opción en artículos de papelería, regalos personalizados y accesorios tecnológicos. Con más de 15 años de experiencia ofreciendo calidad y los mejores precios.",
+    
+    telefono: "573001234567",
+    
+    whatsapp: "573001234567",
+    
+    email: "contacto@papelerialaesquina.com",
+    
+    direccion: "Carrera 15 #85-42, Local 3, Bogotá, Colombia",
+    
+    horario: "Lunes a Viernes: 8am - 7pm | Sábados: 9am - 5pm | Domingos: Cerrado",
+    
+    facebook: "https://facebook.com/papelerialaesquina",
+    instagram: "https://instagram.com/papelerialaesquina",
+    tiktok: "https://tiktok.com/@papelerialaesquina",
+    twitter: "",
+    youtube: ""
+  },
+
+  // ======================================================
+  // 🎨 CONFIGURACIÓN DE APARIENCIA
+  // ======================================================
+  colores: {
+    primary: "#FF6B6B",
+    get primaryRGB() {
+      return this.primary.replace('#', '').match(/.{2}/g).map(c => parseInt(c, 16)).join(', ');
+    },
+    
+    secondary: "#4ECDC4",
+    get secondaryRGB() {
+      return this.secondary.replace('#', '').match(/.{2}/g).map(c => parseInt(c, 16)).join(', ');
+    },
+    
+    accent: "#FFE66D",
+    get accentRGB() {
+      return this.accent.replace('#', '').match(/.{2}/g).map(c => parseInt(c, 16)).join(', ');
+    },
+    
+    text: "#333333",
+    textLight: "#666666",
+    background: "#f5f7fb",
+    headerBg: "#ffffff",
+    footerBg: "#05052d"
+  },
+
+  // ======================================================
+  // 🖼️ ASSETS
+  // ======================================================
+  assets: {
+    logo: "logos/logo.png",
+    whatsappIcon: "logos/whatsapp.png",
+    favicon: "logos/favicon.ico",
+    placeholderProducto: "images/producto-placeholder.png",
+    placeholderBono: "images/bono-placeholder.png",
+    featuredImage: "images/featured.png"
+  },
+
+  // ======================================================
+  // 📦 CATEGORÍAS DE PAPELERÍA
+  // ======================================================
+  categorias: [
+  {
+    "id": "papeleria-basica",
+    "nombre": "Papelería Básica",
+    "imagen": "images/categorias/papeleria.jpg",
+    "descripcion": "Cuadernos, esferos, lápices, colores y más"
+  },
+  {
+    "id": "regalos",
+    "nombre": "Regalos y Detalles",
+    "imagen": "images/categorias/regalos.jpg",
+    "descripcion": "Tazas personalizadas, peluches, cajas de regalo"
+  },
+  {
+    "id": "tecnologia",
+    "nombre": "Tecnología",
+    "imagen": "images/categorias/tecnologia.jpg",
+    "descripcion": "Accesorios para computador, memorias USB, audífonos"
+  },
+  {
+    "id": "arte",
+    "nombre": "Arte y Manualidades",
+    "imagen": "images/categorias/arte.jpg",
+    "descripcion": "Pinceles, acuarelas, lienzos, arcilla"
+  }
+],
+
+  // ======================================================
+  // 🎞️ CONFIGURACIÓN DEL SLIDER
+  // ======================================================
+  slider: {
+    autoplay: true,
+    intervalo: 6000,
+    velocidad: 600,
+    imagenes: [
+      "images/banner1.jpg",
+      "images/banner2.jpg",
+      "images/banner3.jpg"
+    ],
+    altTexts: [
+      "Oferta especial en útiles escolares",
+      "Nuevos productos de papelería",
+      "Regalos personalizados para toda ocasión"
+    ]
+  },
+
+  // ======================================================
+  // 🛠️ SERVICIOS / CATEGORÍAS
+  // ======================================================
+  servicios: {
+    titulo: "Nuestras <span>Categorías</span>",
+    items: [
+  {
+    "titulo": "Papelería Básica",
+    "descripcion": "Cuadernos, esferos, lápices, colores y más",
+    "imagen": "images/categorias/papeleria.jpg",
+    "link": "productos.html?categoria=papeleria-basica",
+    "categoria": "papeleria-basica"
+  },
+  {
+    "titulo": "Regalos y Detalles",
+    "descripcion": "Tazas personalizadas, peluches, cajas de regalo",
+    "imagen": "images/categorias/regalos.jpg",
+    "link": "productos.html?categoria=regalos",
+    "categoria": "regalos"
+  },
+  {
+    "titulo": "Tecnología",
+    "descripcion": "Accesorios para computador, memorias USB, audífonos",
+    "imagen": "images/categorias/tecnologia.jpg",
+    "link": "productos.html?categoria=tecnologia",
+    "categoria": "tecnologia"
+  },
+  {
+    "titulo": "Arte y Manualidades",
+    "descripcion": "Pinceles, acuarelas, lienzos, arcilla",
+    "imagen": "images/categorias/arte.jpg",
+    "link": "productos.html?categoria=arte",
+    "categoria": "arte"
+  }
+]
+  },
+
+  // ======================================================
+  // 🏷️ MARCAS (SLIDER INFINITO)
+  // ======================================================
+  marcas: {
+    titulo: "Marcas que confían en nosotros",
+    imagenes: [
+      "logos/marca1.png",
+      "logos/marca2.png",
+      "logos/marca3.png",
+      "logos/marca4.png",
+      "logos/marca5.png"
+    ],
+    velocidad: 30
+  },
+
+  // ======================================================
+  // 📦 CONFIGURACIÓN DE PÁGINAS
+  // ======================================================
+  productos: {
+    titulo: "Nuestros Productos",
+    subtitulo: "Encuentra todo lo que necesitas para tu hogar u oficina",
+    endpoint: "/api/public/products?associate=papeleria-lamakinet",
+    mensajeVacio: "No hay productos disponibles en este momento",
+    errorCarga: "Error al cargar los productos",
+    itemsPorPagina: 12
+  },
+
+  bonos: {
+    titulo: "Promociones Especiales",
+    subtitulo: "Aprovecha nuestros descuentos en artículos seleccionados",
+    endpoint: "/api/public/coupons?associate=papeleria-lamakinet",
+    mensajeVacio: "No hay promociones activas",
+    errorCarga: "Error al cargar las promociones",
+    itemsPorPagina: 12
+  },
+
+  // ======================================================
+  // ⚡ CONFIGURACIÓN DE COMPORTAMIENTO
+  // ======================================================
+  cache: {
+    productos: 300000,
+    bonos: 300000,
+    servicios: 3600000
+  },
+
+  // ======================================================
+  // 📝 TEXTOS GENERALES
+  // ======================================================
+  textos: {
+    whatsappMensaje: "Hola, me interesa conocer más sobre sus productos de papelería y regalos",
+    buscarPlaceholder: "Buscar productos...",
+    derechosReservados: "© 2026 Todos los derechos reservados - {nombre}",
+    volverInicio: "Volver al inicio",
+    paginaNoEncontrada: "Página no encontrada",
+    errorGenerico: "Ha ocurrido un error. Por favor intenta nuevamente.",
+    verMas: "Ver más",
+    cargando: "Cargando...",
+    sinResultados: "No se encontraron resultados"
+  },
+
+  // ======================================================
+  // 🔮 MÓDULOS PREMIUM
+  // ======================================================
+  modulos: {
+    ventas: { activo: false, titulo: "Ventas", endpoint: "/api/sales" },
+    inventario: { activo: false, titulo: "Inventario", endpoint: "/api/inventory" },
+    facturacion: { activo: false, titulo: "Facturación", endpoint: "/api/invoices" },
+    estadisticas: { activo: false, titulo: "Estadísticas", endpoint: "/api/stats" }
+  }
+};
+
+// ======================================================
+// 🔗 GENERADORES AUTOMÁTICOS
+// ======================================================
+
+Object.defineProperty(window.CONFIG.empresa, 'whatsappLink', {
+  get: function() {
+    const mensaje = encodeURIComponent(
+      window.CONFIG.textos?.whatsappMensaje || 
+      "Hola, me interesa conocer más sobre sus productos"
+    );
+    return `https://wa.me/${this.whatsapp}?text=${mensaje}`;
+  },
+  enumerable: true,
+  configurable: false
+});
+
+Object.defineProperty(window.CONFIG.textos, 'copyrightCompleto', {
+  get: function() {
+    return this.derechosReservados.replace(
+      '{nombre}', 
+      window.CONFIG.empresa.nombre
+    );
+  },
+  enumerable: true,
+  configurable: false
+});
+
+// ======================================================
+// 🛡️ VALIDAR CONFIGURACIÓN
+// ======================================================
+validarConfig(window.CONFIG);
+
+// ======================================================
+// 🛡️ EXPORTACIÓN PARA NODE.JS
+// ======================================================
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = window.CONFIG;
+}
+
+// ======================================================
+// ℹ️ LOG DE VERIFICACIÓN
+// ======================================================
+if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+  console.log('📋 [config.js] ==================================');
+  console.log('📋 [config.js] Configuración de Papelería cargada');
+  console.log('📋 [config.js] Empresa:', window.CONFIG.empresa.nombre);
+  console.log('📋 [config.js] Categorías:', window.CONFIG.categorias.length);
+  console.log('📋 [config.js] ==================================');
+}
+================================================================================
+ARCHIVO: site-check.js
+HASH: 226e7cc1de29a0a2c76c6f50b4934b1a
+================================================================================
+
+(function(){
+  if (window.CONFIG && window.CONFIG.independentSite) return;
+  var m = window.location.pathname.match(/\/associates\/([^/]+)/);
+  var s = m ? m[1] : '';
+  if (!s) return;
+  var api = (window.CONFIG && (window.CONFIG.apiBaseUrl || window.CONFIG.apiUrl)) || 'http://localhost:3000';
+  fetch(api.replace(/\/$/,'') + '/api/public/associates/' + s).then(function(r){return r.json()}).then(function(res){
+    if (res.data && res.data.siteConfigured === false) {
+      document.open();
+      document.write('<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>En configuraci\u00f3n</title></head><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f5f5f5"><div style="text-align:center;padding:2rem"><h1 style="color:#666">P\u00e1gina en configuraci\u00f3n</h1><p>Estamos preparando tu sitio. Pronto estar\u00e1 disponible.</p></div></body></html>');
+      document.close();
+    }
+  }).catch(function(){});
+})();
+
+================================================================================
+ARCHIVO: site.json
+HASH: 32053d06718506a282cf0a4429a73afb
+================================================================================
+
+{
+  "slug": "papeleria-lamakinet",
+  "name": "Papeleria Lamakinet",
+  "whatsapp": "3115610825",
+  "email": "papelerialamakinet@gmail.com",
+  "address": null,
+  "schedule": null,
+  "slogan": null,
+  "description": "empresa dedicada a la venta de productos misceláneos",
+  "vertical": "RETAIL_GENERAL",
+  "vertical_nombre": "Tienda General",
+  "plantilla": "base-papeleria",
+  "createdAt": "2026-03-31T19:47:29.236Z",
+  "updatedAt": "2026-03-31T19:47:29.236Z",
+  "version": "1.0"
+}
+================================================================================
+ARCHIVO: js\catalog.runtime.js
+HASH: a7023ba5d93909ea87b20114f0030537
+================================================================================
+
+/**
+ * ======================================================
+ * ARCHIVO: catalog.runtime.js
+ * UBICACIÓN: associates/papeleria-lamakinet/frontend/js/
+ * VERSIÓN: 1.0 — Catálogo contra API del backend independiente
+ * ÚLTIMA ACTUALIZACIÓN: 2026-04-01 14:45
+ *
+ * 🎯 PROPÓSITO:
+ * Cargar productos y cupones desde CONFIG.apiBaseUrl sin ES modules
+ * (evita dependencias rotas del main.js de plantilla).
+ *
+ * ======================================================
+ * 📋 REGLAS PARA PRODUCCIÓN:
+ * ---
+ * - Console marcados con // @strip se eliminan en build para cliente
+ * - Esta cabecera se elimina en versión para cliente
+ *
+ * ======================================================
+ * 📋 HISTORIAL DE CAMBIOS:
+ * ---
+ * [1.0] - 2026-04-01 14:45
+ * ✅ Versión inicial
+ * ======================================================
+ */
+;(function () {
+  var CFG = window.CONFIG || {}
+  var base = (CFG.apiBaseUrl || '').replace(/\/$/, '')
+  var slug = CFG.associateSlug || 'papeleria-lamakinet'
+
+  function escapeHtml(s) {
+    if (s == null) return ''
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+  }
+
+  function formatMoney(n, cur) {
+    var x = Number(n)
+    if (Number.isNaN(x)) x = 0
+    try {
+      return new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: cur || 'COP',
+        maximumFractionDigits: 0
+      }).format(x)
+    } catch (e) {
+      return '$' + Math.round(x).toLocaleString('es-CO')
+    }
+  }
+
+  function buildUrl(pathAndQuery) {
+    if (!base) {
+      console.warn('[catalog] apiBaseUrl vacío. En local usa Live Server y define apiBaseUrl en config.js') // @strip
+      return pathAndQuery
+    }
+    var q = pathAndQuery.indexOf('?') >= 0 ? '&' : '?'
+    var sep = pathAndQuery.indexOf('associate=') >= 0 ? '' : q + 'associate=' + encodeURIComponent(slug)
+    return base + pathAndQuery + sep
+  }
+
+  function fetchCatalog(path) {
+    return fetch(buildUrl(path), { credentials: 'omit' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status)
+      return r.json()
+    })
+  }
+
+  function productCard(p) {
+    var img = p.imageUrl
+      ? '<img src="' + escapeHtml(p.imageUrl) + '" alt="">'
+      : '<div class="producto-card__ph">Sin imagen</div>'
+    return (
+      '<article class="producto-card">' +
+      img +
+      '<h3>' +
+      escapeHtml(p.title) +
+      '</h3>' +
+      '<p class="precio">' +
+      formatMoney(p.price, p.currency) +
+      '</p>' +
+      '<p class="producto-desc">' +
+      escapeHtml((p.description || '').slice(0, 120)) +
+      '</p>' +
+      '</article>'
+    )
+  }
+
+  function couponCard(c) {
+    var img = c.imageUrl
+      ? '<img src="' + escapeHtml(c.imageUrl) + '" alt="">'
+      : '<div class="bono-card__ph">Promo</div>'
+    var exp = c.expirationDate ? new Date(c.expirationDate).toLocaleDateString('es-CO') : ''
+    return (
+      '<article class="bono-card">' +
+      img +
+      '<h3>' +
+      escapeHtml(c.title) +
+      '</h3>' +
+      '<p>' +
+      escapeHtml((c.description || '').slice(0, 140)) +
+      '</p>' +
+      '<p class="bono-meta">Vence: ' +
+      escapeHtml(exp) +
+      ' · Quedan: ' +
+      escapeHtml(String(c.remainingCount != null ? c.remainingCount : '—')) +
+      '</p>' +
+      '</article>'
+    )
+  }
+
+  function injectCatalogStyles() {
+    if (document.getElementById('catalog-runtime-styles')) return
+    var s = document.createElement('style')
+    s.id = 'catalog-runtime-styles'
+    s.textContent =
+      '.producto-card__ph,.bono-card__ph{min-height:140px;background:#e8ecf4;display:flex;align-items:center;justify-content:center;color:#666;font-size:13px}' +
+      '.producto-card img,.bono-card img{width:100%;height:160px;object-fit:cover;border-radius:8px}' +
+      '.bono-card,.producto-card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 4px 14px rgba(0,0,0,.06)}' +
+      '.producto-desc,.bono-meta{font-size:13px;color:#666;margin-top:6px}' +
+      '.catalog-msg{padding:24px;text-align:center;color:#666}' +
+      '.paginacion-btns{display:flex;gap:8px;justify-content:center;margin-top:16px}' +
+      '.paginacion-btns button{padding:8px 16px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}'
+    document.head.appendChild(s)
+  }
+
+  function runProductosPage() {
+    var container = document.getElementById('productos-container')
+    if (!container) return
+
+    var page = 1
+    var limit = (CFG.productos && CFG.productos.itemsPorPagina) || 12
+    var pagEl = document.getElementById('paginacion')
+    var selectCat = document.getElementById('select-categoria')
+
+    function load() {
+      container.innerHTML = '<p class="catalog-msg">Cargando…</p>'
+      var cat = selectCat && selectCat.value ? '&categoria=' + encodeURIComponent(selectCat.value) : ''
+      var path = '/api/public/products?page=' + page + '&limit=' + limit + cat
+      fetchCatalog(path)
+        .then(function (res) {
+          if (!res.success || !Array.isArray(res.data)) throw new Error(CFG.productos && CFG.productos.errorCarga)
+          if (res.data.length === 0) {
+            container.innerHTML =
+              '<p class="catalog-msg">' + escapeHtml((CFG.productos && CFG.productos.mensajeVacio) || 'Sin productos') + '</p>'
+          } else {
+            container.innerHTML = res.data.map(productCard).join('')
+          }
+          if (pagEl && res.meta) {
+            var pages = res.meta.pages || 1
+            pagEl.innerHTML =
+              '<div class="paginacion-btns">' +
+              '<button type="button" data-p="prev"' +
+              (page <= 1 ? ' disabled' : '') +
+              '>Anterior</button>' +
+              '<span style="line-height:36px">Pág. ' +
+              page +
+              ' / ' +
+              pages +
+              '</span>' +
+              '<button type="button" data-p="next"' +
+              (page >= pages ? ' disabled' : '') +
+              '>Siguiente</button></div>'
+            pagEl.querySelectorAll('button[data-p]').forEach(function (btn) {
+              btn.onclick = function () {
+                if (btn.getAttribute('data-p') === 'prev') page = Math.max(1, page - 1)
+                else page = page + 1
+                load()
+              }
+            })
+          }
+        })
+        .catch(function () {
+          container.innerHTML =
+            '<p class="catalog-msg">' + escapeHtml((CFG.productos && CFG.productos.errorCarga) || 'Error al cargar') + '</p>'
+        })
+    }
+
+    if (selectCat) selectCat.addEventListener('change', function () {
+      page = 1
+      load()
+    })
+    var params = new URLSearchParams(window.location.search || '')
+    var urlCat = params.get('categoria')
+    if (selectCat && urlCat) selectCat.value = urlCat
+    load()
+  }
+
+  function runBonosPage() {
+    var container = document.getElementById('bonos-container')
+    if (!container) return
+    container.innerHTML = '<p class="catalog-msg">Cargando…</p>'
+    fetchCatalog('/api/public/coupons?page=1&limit=24')
+      .then(function (res) {
+        if (!res.success || !Array.isArray(res.data)) throw new Error('bad')
+        if (res.data.length === 0) {
+          container.innerHTML =
+            '<p class="catalog-msg">' + escapeHtml((CFG.bonos && CFG.bonos.mensajeVacio) || 'Sin promociones') + '</p>'
+          return
+        }
+        container.innerHTML = res.data.map(couponCard).join('')
+      })
+      .catch(function () {
+        container.innerHTML =
+          '<p class="catalog-msg">' + escapeHtml((CFG.bonos && CFG.bonos.errorCarga) || 'Error al cargar') + '</p>'
+      })
+  }
+
+  function runHomePreview() {
+    var bonosEl = document.getElementById('bonos-destacados')
+    if (bonosEl) {
+      bonosEl.innerHTML = '<p class="catalog-msg">Cargando…</p>'
+      fetchCatalog('/api/public/coupons?page=1&limit=3')
+        .then(function (res) {
+          if (res.success && res.data && res.data.length)
+            bonosEl.innerHTML = res.data.map(couponCard).join('')
+          else bonosEl.innerHTML = '<p class="catalog-msg">Pronto nuevas promociones</p>'
+        })
+        .catch(function () {
+          bonosEl.innerHTML = '<p class="catalog-msg">No se pudieron cargar promociones</p>'
+        })
+    }
+
+    var grid = document.querySelector('.productos-destacados .productos-grid')
+    if (grid) {
+      grid.innerHTML = '<p class="catalog-msg">Cargando…</p>'
+      fetchCatalog('/api/public/products?page=1&limit=3')
+        .then(function (res) {
+          if (res.success && res.data && res.data.length) grid.innerHTML = res.data.map(productCard).join('')
+          else grid.innerHTML = '<p class="catalog-msg">Catálogo en preparación</p>'
+        })
+        .catch(function () {
+          grid.innerHTML = '<p class="catalog-msg">No se pudieron cargar productos</p>'
+        })
+    }
+  }
+
+  function boot() {
+    injectCatalogStyles()
+    var path = (window.location.pathname || '').split('/').pop() || ''
+    if (path.indexOf('productos') >= 0) runProductosPage()
+    else if (path.indexOf('bonos') >= 0) runBonosPage()
+    else runHomePreview()
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot)
+  else boot()
+})()
+
+================================================================================
+ARCHIVO: js\main.js
+HASH: d7cfe22af0029bd5ad38969ec33aad93
+================================================================================
+
+/**
+ * LEGACY: este archivo era el main ES modules de la plantilla (imports rotos en esta copia).
+ * El sitio del asociado usa `catalog.runtime.js` cargado desde index/productos/bonos.
+ * No eliminar sin revisar referencias.
+ */
+console.warn('[main.js] No usar: el front del asociado usa catalog.runtime.js') // @strip

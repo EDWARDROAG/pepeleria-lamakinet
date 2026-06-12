@@ -1,0 +1,24 @@
+/* Chat flotante heredado de Casetodo, adaptado a Lamakinet */
+.casetodo-chat-widget { --casetodo-chat-w: min(340px, calc(100vw - 24px)); --casetodo-launcher-size: 58px; --casetodo-launcher-bottom: 92px; font-family: system-ui, "Segoe UI", sans-serif; position: fixed; right: 18px; bottom: 0; z-index: 10060; width: var(--casetodo-chat-w); height: var(--casetodo-launcher-bottom); pointer-events: none; }
+.casetodo-chat-widget * { pointer-events: auto; }
+.casetodo-chat-widget__veil { position: fixed; inset: 0; z-index: 10055; border: none; cursor: pointer; background: rgba(15, 30, 45, 0.35); backdrop-filter: blur(2px); }
+.casetodo-chat-widget__veil[hidden] { display: none !important; }
+.casetodo-chat-launcher { position: absolute; right: 0; bottom: 0; z-index: 10062; width: var(--casetodo-launcher-size); height: var(--casetodo-launcher-size); border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.92); box-shadow: 0 10px 30px rgba(15, 25, 40, 0.35),0 0 0 4px rgba(243, 198, 35, 0.35); cursor: pointer; overflow: hidden; background: linear-gradient(145deg, #fff8e7, #14a44d); color: #0d2d15; font-size: 24px; }
+.casetodo-chat-panel { position: absolute; right: 0; bottom: calc(var(--casetodo-launcher-bottom) + 8px); z-index: 10061; width: var(--casetodo-chat-w); max-height: min(680px, 84vh); display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: rgba(255, 252, 248, 0.98); border: 1px solid rgba(26, 58, 82, 0.12); box-shadow: 0 24px 60px rgba(15, 61, 77, 0.28); opacity: 0; transform: translateY(12px) scale(0.96); pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease; }
+.casetodo-chat-panel.is-open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.casetodo-chat-panel__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: linear-gradient(120deg, #1c6ed6 0%, #14a44d 55%, #0b355f 160%); color: #fff; }
+.casetodo-chat-panel__close { border: none; background: rgba(255, 255, 255, 0.18); color: #fff; width: 34px; height: 34px; border-radius: 10px; cursor: pointer; font-size: 1.25rem; }
+.casetodo-chat-panel__subtitle { margin: 0; padding: 8px 14px 0; font-size: 0.8rem; font-weight: 600; color: #5a6b78; }
+.casetodo-chat-panel__status { margin: 6px 14px 0; min-height: 1.25em; font-size: 0.82rem; font-weight: 600; color: #1c6ed6; }
+.casetodo-chat-form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; padding: 0 0 10px; }
+.casetodo-chat-scroll { padding: 12px 14px; overflow-y: auto; flex: 1 1 auto; min-height: 160px; max-height: min(520px, 68vh); display: flex; flex-direction: column; gap: 10px; background: linear-gradient(180deg, #e8edef 0%, #f7f9fa 38%, #fff 100%); border-top: 1px solid rgba(26, 58, 82, 0.08); }
+.n8n-chat-layout { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; padding: 0 10px; }
+.n8n-chat__composer-wa { display: flex; align-items: flex-end; gap: 8px; padding: 8px 10px 10px; background: #eceff1; border-radius: 18px; border: 1px solid rgba(26, 58, 82, 0.1); }
+.n8n-chat__composer-field { flex: 1 1 auto; min-width: 0; }
+.n8n-chat__composer-field textarea { width: 100%; min-height: 44px; max-height: 120px; padding: 10px 14px; border-radius: 22px; border: 1px solid rgba(26, 58, 82, 0.2); resize: none; }
+.casetodo-chat-send-wa { width: 48px; height: 48px; border-radius: 50%; border: none; background: #14a44d; color: #fff; cursor: pointer; }
+.n8n-chat__msg { display: flex; max-width: 100%; }
+.n8n-chat__msg-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 100%; }
+.n8n-chat__sender { font-size: 0.68rem; font-weight: 600; color: #5a6b78; text-transform: uppercase; }
+.n8n-chat__bubble { max-width: 100%; padding: 10px 12px; border-radius: 14px; font-size: 0.9rem; line-height: 1.45; white-space: pre-wrap; word-break: break-word; background: linear-gradient(135deg, rgba(243, 198, 35, 0.28), rgba(28, 110, 214, 0.14)); color: #1a3a52; border-left: 3px solid #14a44d; }
+.n8n-chat__msg--user .n8n-chat__bubble { background: linear-gradient(160deg, #14a44d, #0f7a3a); color: #fff; border: none; }

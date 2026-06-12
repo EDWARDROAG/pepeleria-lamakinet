@@ -1,0 +1,81 @@
+/* Integracion visual tomada de papelerial_amakinet
+   Se aplica como capa final sobre styles.css para conservar funcionalidad. */
+
+:root {
+  --primary: #1f4fd8;
+  --secondary: #f2b705;
+  --accent: #25d366;
+  --text: #1e1e1e;
+  --text-light: #555;
+  --background: #f4f6fb;
+  --header-bg: #ffffff;
+  --footer-bg: #0b0f14;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: var(--background);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(0, 0, 0, 0.015),
+    rgba(0, 0, 0, 0.015) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--primary);
+}
+
+.btn-login,
+.btn-ver-mas {
+  border-radius: 14px;
+}
+
+.btn-login {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-login:hover {
+  background: var(--primary);
+}
+
+.categoria-card,
+.producto-card,
+.bono-card {
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.btn-ver-mas {
+  background: linear-gradient(135deg, var(--primary), #163fc1);
+}
+
+.btn-ver-mas:hover {
+  background: var(--secondary);
+  color: #000;
+}
+
+.footer {
+  background: var(--footer-bg);
+}
+
+.footer-column p,
+.contact-list li,
+.footer-menu a {
+  color: #9ca3af;
+}
+
+.footer-menu a:hover {
+  color: #fff;
+}
